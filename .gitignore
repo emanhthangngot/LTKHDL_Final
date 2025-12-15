@@ -20,3 +20,6 @@ nul
 
 # Virtual environment (if created inside project)
 venv/
+
+.vscode/settings.json
+.vscode/
