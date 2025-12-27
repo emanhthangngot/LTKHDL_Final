@@ -1,10 +1,8 @@
-<!-- @format -->
-
 # Hotel Booking Demand
 
-## 1. Project overview and team info
+## 1. Tổng quan dự án và thông tin nhóm
 
-### Tổng quan dự án
+### 1.1. Tổng quan dự án
 
 Dự án này tập trung vào phân tích **nhu cầu đặt phòng khách sạn** (Hotel Booking
 Demand) trong ngành du lịch - khách sạn. Mục tiêu chính là khám phá các yếu tố
@@ -28,34 +26,33 @@ báo hỗ trợ quyết định kinh doanh.
 - Khám phá dữ liệu (Exploratory Data Analysis - EDA)
 - Machine Learning: Classification, Regression, Clustering
 
-### Thông tin nhóm
+### 1.2. Thông tin nhóm
 
-- **Môn học:** LẬP TRÌNH CHO KHOA HỌC DỮ LIỆU
-- **Giảng viên:** PHẠM TRỌNG NGHĨA
-- **Giảng viên thực hành**: LÊ NHỰT NAM & NGUYỄN THANH TÌNH
+- **Môn học:** Lập trình cho khoa học dữ liệu
+- **Giảng viên lý thuyết:** Phạm Trọng Nghĩa
+- **Giảng viên thực hành**: Lê Nhựt Nam & Nguyễn Thanh Tình
 - **Thành viên nhóm:**
-  - LÊ XUÂN TRÍ - 23120099
-  - NGUYỄN HỒ ANH TUẤN - 23120166
-  - TRẦN HỮU KIM THÀNH - 23120185
+  - Lê Xuân Trí - 23120099
+  - Trần Hữu Kim Thành - 23120166
+  - Nguyễn Hồ Anh Tuấn - 23120185
 - **Học kỳ:** 1 - **Năm học**: 2025-2026
 
-## 2. Dataset source and description
+## 2. Nguồn dữ liệu và mô tả
 
-### Nguồn dữ liệu
+### 2.1. Nguồn dữ liệu
 
 - **Nền tảng:** Kaggle
 - **Tên dataset:** Hotel Booking Demand
 - **Link:** https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
 - **Tác giả nghiên cứu gốc:** Nuno Antonio, Ana de Almeida, Luis Nunes (Đại học
   Porto, Bồ Đào Nha)
-- **Công bố:** 2019 - Bài báo _"Hotel booking demand datasets"_ trên tạp chí
+- **Công bố:** 2019 - Bài báo _"Hotel booking demand datasets"_ (https://www.sciencedirect.com/science/article/pii/S2352340918315191) trên tạp chí
   Data in Brief
 - **Giấy phép:** CC BY 4.0 (Creative Commons Attribution 4.0 International)
 
-### Mô tả dataset
+### 2.2. Mô tả dataset
 
-Dataset chứa thông tin chi tiết về **119,390 booking** (sau khi làm sạch còn
-**87,396 records**) từ hai khách sạn ở Bồ Đào Nha trong giai đoạn **01/07/2015 -
+Dataset chứa thông tin chi tiết về **119,390 booking** từ hai khách sạn ở Bồ Đào Nha trong giai đoạn **01/07/2015 -
 31/08/2017**:
 
 - **Resort Hotel (H1):** Khách sạn nghỉ dưỡng tại vùng Algarve
@@ -63,12 +60,11 @@ Dataset chứa thông tin chi tiết về **119,390 booking** (sau khi làm sạ
 
 **Đặc điểm dữ liệu:**
 
-- **Số lượng:** 87,396 bản ghi (đã xử lý)
 - **Số thuộc tính:** 32 features
 - **Loại dữ liệu:** Dữ liệu hoạt động thực tế từ Property Management System
   (PMS)
 
-### Các nhóm thuộc tính chính
+### 2.3. Các nhóm thuộc tính chính
 
 **1. Thông tin booking cơ bản**
 
@@ -84,22 +80,21 @@ Dataset chứa thông tin chi tiết về **119,390 booking** (sau khi làm sạ
 
 **3. Thông tin khách hàng**
 
-- `adults`, `children`, `babies`: Số lượng khách
-- `country`: Quốc gia xuất phát
+- `adults`, `children`, `babies`: Số lượng người lớn, trẻ em, trẻ sơ sinh
+- `country`: Quốc tịch
 - `customer_type`: Loại khách hàng
 - `is_repeated_guest`: Khách hàng quay lại
 
-**4. Kênh phân phối & Market**
+**4. Kênh phân phối & Phân khúc thị trường**
 
-- `market_segment`: Phân khúc thị trường (Online TA, Offline TA/TO, Direct,
-  Corporate, Groups, etc.)
-- `distribution_channel`: Kênh phân phối (Direct, Corporate, TA/TO, GDS)
+- `market_segment`: Phân khúc thị trường 
+- `distribution_channel`: Kênh phân phối
 
-**5. Giá và thanh toán**
+**5. Loại hình đặt cọc và giá cả**
 
 - `adr`: Average Daily Rate - Giá phòng trung bình mỗi đêm
 - `deposit_type`: Loại đặt cọc (No Deposit, Non Refund, Refundable)
-- `meal`: Loại gói ăn
+- `meal`: Loại gói ăn đặt trước
 
 **6. Phòng và dịch vụ**
 
@@ -107,35 +102,35 @@ Dataset chứa thông tin chi tiết về **119,390 booking** (sau khi làm sạ
 - `total_of_special_requests`: Số lượng yêu cầu đặc biệt
 - `required_car_parking_spaces`: Số chỗ đỗ xe
 
-## 3. Research questions list
+## 3. Danh sách các câu hỏi nghiên cứu
 
-Dự án nghiên cứu **6 câu hỏi** được chia thành 2 nhóm chính:
+Đồ án gồm **6 câu hỏi nghiên cứu** được chia thành 2 nhóm chính:
 
-### Nhóm 1: Phân tích thống kê mô tả (Questions 1-3)
+### 3.1. Nhóm 1: Phân tích thống kê mô tả (Câu hỏi 1 - 3)
 
-**Question 1: Phân tích ADR theo mùa**
+**Câu hỏi 1: Phân tích ADR theo mùa**
 
 - Mức giá phòng trung bình (ADR) thay đổi như thế nào theo mùa đối với City
   Hotel và Resort Hotel?
 - Sự khác biệt này gợi ý điều gì cho chiến lược tối ưu doanh thu theo từng giai
   đoạn?
 
-**Question 2: Phân tích Lead Time**
+**Câu hỏi 2: Phân tích Lead Time**
 
 - Lead time phân bố như thế nào theo từng kênh phân phối và phân khúc thị
   trường?
 - Có mối liên hệ nào giữa lead time dài và tỷ lệ hủy phòng cao hơn không?
 
-**Question 3: Đánh giá hiệu quả Market Segment**
+**Câu hỏi 3: Đánh giá hiệu quả Market Segment**
 
 - Phân khúc thị trường (Market Segment) nào mang lại hiệu quả kinh doanh tối ưu
   nhất?
 - Đánh giá dựa trên 3 yếu tố: Reward (ADR cao), Risk (tỷ lệ hủy thấp), Volume
   (quy mô lớn)
 
-### Nhóm 2: Machine Learning (Questions 4-6)
+### 3.2. Nhóm 2: Machine Learning (Câu hỏi 4 - 6)
 
-**Question 4: Dự đoán Booking Cancellation (Classification)**
+**Câu hỏi 4: Dự đoán Booking Cancellation (Classification)**
 
 - Xây dựng mô hình phân loại để dự đoán khả năng một booking sẽ bị hủy
 - **Algorithms:** Logistic Regression, Decision Tree, Random Forest
@@ -143,7 +138,7 @@ Dự án nghiên cứu **6 câu hỏi** được chia thành 2 nhóm chính:
 - **Ứng dụng:** Hỗ trợ quyết định về overbooking, deposit policy, resource
   planning
 
-**Question 5: Dự đoán ADR (Regression)**
+**Câu hỏi 5: Dự đoán ADR (Regression)**
 
 - Xây dựng mô hình hồi quy để dự đoán giá phòng trung bình (ADR)
 - **Algorithms:** Linear Regression, Decision Tree Regressor, Random Forest
@@ -152,7 +147,7 @@ Dự án nghiên cứu **6 câu hỏi** được chia thành 2 nhóm chính:
 - **Ứng dụng:** Dynamic pricing, revenue optimization, competitive pricing
   strategy
 
-**Question 6: Phân khúc khách hàng (Clustering)**
+**Câu hỏi 6: Phân loại khách hàng (Clustering)**
 
 - Phân loại khách hàng thành các nhóm đặc trưng theo hành vi tiêu dùng
 - **Algorithm:** K-Means Clustering
@@ -162,9 +157,9 @@ Dự án nghiên cứu **6 câu hỏi** được chia thành 2 nhóm chính:
 - **Ứng dụng:** Personalized marketing, targeted promotions, customer
   relationship management
 
-## 4. Key findings summary
+## 4. Tổng quan các phát hiện chính 
 
-### Phát hiện từ Exploratory Data Analysis (EDA)
+### 4.1. Phát hiện từ quá trình phân tích
 
 **1. Phân tích ADR và mùa vụ**
 
@@ -188,7 +183,7 @@ Dự án nghiên cứu **6 câu hỏi** được chia thành 2 nhóm chính:
 - Direct và Corporate segments có ADR và độ tin cậy tốt (low cancellation)
 - Groups segment có ADR thấp nhưng booking size lớn và ổn định
 
-### Kết quả Machine Learning Models
+### 4.2. Phát hiện từ kết quả của các Machine Learning Models
 
 **4. Cancellation Prediction (Classification)**
 
@@ -213,47 +208,46 @@ Dự án nghiên cứu **6 câu hỏi** được chia thành 2 nhóm chính:
 
 **6. Customer Segmentation (Clustering)**
 
-- Phân khúc thành 3-4 nhóm khách hàng chính:
+- Phân khúc thành 4 nhóm khách hàng chính:
   - **Budget Short-Stay**: ADR thấp, lead time ngắn, lưu trú ngắn
   - **Premium Planners**: ADR cao, lead time dài, lưu trú vừa phải
   - **Last-Minute Guests**: ADR trung bình, lead time rất ngắn
   - **Long-Stay Value**: ADR thấp-trung bình, lưu trú dài
 - Mỗi segment yêu cầu chiến lược marketing và pricing khác nhau
 
-## 5. File structure explanation
+## 5. Giải thích cấu trúc thư mục trên GitHub 
 
 ```
 LTKHDL_Final/
 │
 ├── notebooks/                              # Jupyter notebooks theo quy trình phân tích
-│   ├── 01_data_collection.ipynb           # Thu thập và mô tả dữ liệu
+│   ├── 01_data_collection.ipynb           # Mô tả quá trình thu thập dữ liệu
 │   ├── 02_data_exploration.ipynb          # EDA - Khám phá và trực quan hóa dữ liệu
 │   ├── 03_question_formulation.ipynb      # Xây dựng 6 câu hỏi nghiên cứu
-│   ├── 04_data_analysis.ipynb             # Phân tích chi tiết và ML models
+│   ├── 04_data_analysis.ipynb             # Phân tích chi tiết các câu hỏi trong notebook 3
 │   └── 05_project_summary.ipynb           # Tổng kết kết quả và insights
 │
 ├── data/                                   # Thư mục chứa dữ liệu
 │   ├── raw/                               # Dữ liệu gốc
 │   │   └── hotel_bookings.csv             # Dataset ban đầu (119,390 records)
-│   └── processed/                         # Dữ liệu đã xử lý
-│       └── hotel_bookings.csv             # Dataset sau cleaning (87,396 records)
+│   └── processed/                         # Dữ liệu đã xử lý thô
+│       └── hotel_bookings_cleaned.csv     # Dataset sau cleaning 
 │
 ├── src/                                    # Python modules (source code)
 │   ├── __init__.py                        # Package initialization
-│   ├── utils.py                           # Utility functions
-│   └── models.py                          # ML model definitions
+│   ├── utils.py                           # Utility functions (nếu có)
+│   └── models.py                          # ML functions (nếu có)
 │
 ├── requirements.txt                        # Python dependencies
 ├── .gitignore                             # Git ignore rules
-└── README.md                              # Tài liệu dự án (file này)
+└── README.md                              # Tài liệu mô tả đồ án (file này)
 ```
 
-### Mô tả chi tiết các notebooks
+### 5.1. Mô tả sơ lược các notebooks
 
 **01_data_collection.ipynb**
 
 - Giới thiệu dataset và nguồn dữ liệu
-- Mô tả 32 features và ý nghĩa
 - Giải thích quy trình thu thập dữ liệu từ PMS
 - Thông tin về license và quyền sử dụng
 
@@ -268,42 +262,39 @@ LTKHDL_Final/
 **03_question_formulation.ipynb**
 
 - Định nghĩa rõ ràng 6 câu hỏi nghiên cứu
-- Giải thích động cơ và lợi ích của mỗi câu hỏi
-- Xác định stakeholders quan tâm
+- Giải thích động lực và lợi ích của mỗi câu hỏi
+- Xác định các bên quan tâm
 - Liên kết câu hỏi với các quyết định kinh doanh thực tế
 
 **04_data_analysis.ipynb**
 
 - Trả lời chi tiết 6 câu hỏi nghiên cứu
-- Phân tích thống kê cho Questions 1-3
-- Xây dựng và đánh giá ML models cho Questions 4-6
-- Feature engineering và preprocessing
-- Model comparison và feature importance analysis
+- Phân tích thống kê cho Câu hỏi 1 - 3
+- Xây dựng và đánh giá các mô hình học máy cho Questions 4-6
 
 **05_project_summary.ipynb**
 
 - Tổng hợp insights từ tất cả các phân tích
-- Đưa ra khuyến nghị cho business decisions
-- Đánh giá hạn chế và điểm mạnh của dự án
+- Đánh giá hạn chế của đồ án
 - Đề xuất hướng nghiên cứu tiếp theo
+- Phản tư của từng thành viên
 
-## 6. How to run instructions
+## 6. Hướng dẫn cách chạy đồ án
 
-### Yêu cầu hệ thống
+### 6.1. Yêu cầu hệ thống
 
 - **Python:** 3.8 trở lên (khuyến nghị Python 3.9 hoặc 3.10)
 - **Jupyter Notebook** đã được cài đặt
-- **RAM:** Tối thiểu 4GB (khuyến nghị 8GB để chạy ML models)
-- **Dung lượng:** ~500MB cho data và outputs
+- **Dung lượng:** ~50MB cho data và outputs
 
-### Bước 1: Chuẩn bị dữ liệu
+### 6.2. Bước 1: Chuẩn bị dữ liệu
 
 - Dataset đã được bao gồm trong thư mục `data/raw/hotel_bookings.csv`
 - Nếu chưa có, tải về từ:
   https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
 - Đặt file `hotel_bookings.csv` vào thư mục `data/raw/`
 
-### Bước 2: Cài đặt dependencies
+### 6.3. Bước 2: Cài đặt dependencies
 
 Cài đặt các thư viện cần thiết:
 
@@ -311,7 +302,7 @@ Cài đặt các thư viện cần thiết:
 pip install -r requirements.txt
 ```
 
-### Bước 3: Khởi động Jupyter Notebook
+### 6.4. Bước 3: Khởi động Jupyter Notebook
 
 Mở terminal/command prompt tại thư mục dự án và chạy lệnh:
 
@@ -319,17 +310,16 @@ Mở terminal/command prompt tại thư mục dự án và chạy lệnh:
 python -m notebook
 ```
 
-Jupyter Notebook sẽ tự động mở trên trình duyệt web (thường tại địa chỉ
-`http://localhost:8888`)
+Jupyter Notebook sẽ tự động mở trên trình duyệt web
 
-### Bước 4: Truy cập notebooks
+### 6.5. Bước 4: Truy cập notebooks
 
 Trên giao diện web của Jupyter Notebook:
 
 1. Click vào thư mục `notebooks/`
 2. Chọn notebook muốn chạy (file `.ipynb`)
 
-### Bước 5: Chạy notebooks theo thứ tự
+### 6.6. Bước 5: Chạy notebooks theo thứ tự
 
 **Thứ tự thực hiện:**
 
@@ -337,35 +327,34 @@ Trên giao diện web của Jupyter Notebook:
 2. **`02_data_exploration.ipynb`** - EDA và data cleaning (tạo file processed
    data)
 3. **`03_question_formulation.ipynb`** - Đọc hiểu 6 câu hỏi nghiên cứu
-4. **`04_data_analysis.ipynb`** - Phân tích và xây dựng ML models ⚠️ (notebook
-   chính, mất nhiều thời gian nhất)
+4. **`04_data_analysis.ipynb`** - Phân tích và xây dựng ML models
 5. **`05_project_summary.ipynb`** - Xem tổng kết và insights
 
 **Cách chạy từng notebook:**
 
-- **Option 1:** Click vào từng cell và nhấn `Shift + Enter` để chạy lần lượt
-- **Option 2:** Click menu `Cell > Run All` để chạy toàn bộ notebook
+- **Option 1:** Click vào từng cell và nhấn `Ctrl + Enter` để chạy lần lượt từng cell một.
+- **Option 2:** Click menu `Kernel > Restart Kernel and Run All Cells...` để chạy toàn bộ notebook.
 
-### Lưu ý quan trọng
+### 6.7. Lưu ý quan trọng
 
-- **Notebook 02** sẽ tạo file `data/processed/hotel_bookings.csv` - chạy
+- **Notebook 02** sẽ tạo file `data/processed/hotel_bookings_cleaned.csv` - chạy
   notebook này trước các notebook phân tích khác
-- **Notebook 04** có thể mất **5-15 phút** để chạy hoàn toàn do training nhiều
+- **Notebook 04** có thể mất **5 - 10 phút** để chạy hoàn toàn do training nhiều
   ML models
 - **Luôn chạy các cells theo thứ tự từ trên xuống dưới**
 - Nếu thiếu thư viện, cài đặt trực tiếp trong notebook cell:
   `!pip install [tên_thư_viện]`
 
-## 7. Dependencies list
+## 7. Danh sách dependencies 
 
 Các thư viện Python cần thiết được liệt kê trong `requirements.txt`:
 
-### Core Libraries
+### 7.1. Core Libraries
 
 **pandas**
 
 - **Mục đích:** Thao tác và phân tích dữ liệu dạng bảng
-- **Sử dụng trong dự án:**
+- **Sử dụng trong đồ án:**
   - Đọc/ghi CSV files
   - Data cleaning và preprocessing
   - Groupby operations và aggregations
@@ -374,38 +363,38 @@ Các thư viện Python cần thiết được liệt kê trong `requirements.tx
 **numpy**
 
 - **Mục đích:** Tính toán số học và mảng đa chiều
-- **Sử dụng trong dự án:**
+- **Sử dụng trong đồ án:**
   - Các phép toán toán học
   - Array manipulations
   - Statistical calculations
   - Hỗ trợ pandas và scikit-learn
 
-### Visualization Libraries
+### 7.2. Visualization Libraries
 
 **matplotlib**
 
 - **Mục đích:** Thư viện vẽ đồ thị cơ bản
-- **Sử dụng trong dự án:**
+- **Sử dụng trong đồ án:**
   - Line plots, bar charts, scatter plots
   - Customizing visualizations
   - Subplot layouts
 
 **seaborn**
 
-- **Mục đích:** Trực quan hóa thống kê nâng cao (dựa trên matplotlib)
-- **Sử dụng trong dự án:**
+- **Mục đích:** Trực quan hóa thống kê nâng cao 
+- **Sử dụng trong đồ án:**
   - Heatmaps cho correlation matrix
   - Distribution plots (histograms, KDE)
-  - Box plots và violin plots
+  - Box plots 
   - Count plots cho categorical data
   - Pair plots cho feature relationships
 
-### Machine Learning Library
+### 7.3. Machine Learning Library
 
 **scikit-learn**
 
 - **Mục đích:** Thư viện Machine Learning toàn diện
-- **Sử dụng trong dự án:**
+- **Sử dụng trong đồ án:**
   - **Preprocessing:** StandardScaler, LabelEncoder, OneHotEncoder
   - **Model Selection:** train_test_split, cross_validation
   - **Classification Models:** LogisticRegression, DecisionTreeClassifier,
@@ -416,7 +405,7 @@ Các thư viện Python cần thiết được liệt kê trong `requirements.tx
   - **Metrics:** accuracy_score, precision_score, recall_score, f1_score,
     roc_auc_score, mean_squared_error, r2_score, silhouette_score
 
-### Cài đặt
+### 7.4. Cài đặt
 
 Cài đặt tất cả dependencies cùng lúc:
 
@@ -430,126 +419,10 @@ Hoặc cài đặt từng thư viện riêng lẻ:
 pip install pandas numpy matplotlib seaborn scikit-learn
 ```
 
-### Version compatibility
+### 7.5. Version compatibility
 
 - Dự án được phát triển và test với Python 3.9+
 - Các thư viện tương thích với nhau (latest stable versions)
 - Nếu gặp vấn đề về compatibility, có thể chỉ định version cụ thể trong
   `requirements.txt`
-
----
-
-## 8. Future Work
-
-Các hướng phát triển tiếp theo cho dự án:
-
-### 1. Nâng cao Machine Learning Models
-
-**Advanced Algorithms**
-
-- Thử nghiệm **XGBoost** và **LightGBM** cho cancellation prediction và ADR
-  prediction
-- Áp dụng **Neural Networks** (MLP) để so sánh với tree-based models
-- Ensemble methods kết hợp nhiều models (Stacking, Voting Classifier)
-
-**Hyperparameter Tuning**
-
-- Sử dụng GridSearchCV hoặc RandomizedSearchCV để tối ưu parameters
-- Bayesian Optimization cho efficient tuning
-- Cross-validation nâng cao (Stratified K-Fold)
-
-### 2. Feature Engineering nâng cao
-
-**Tạo features mới**
-
-- **Temporal features:** Day of week, weekend indicator, season categories
-- **Interaction features:** Lead_time × Market_segment, ADR × Hotel_type
-- **Aggregate features:** Historical booking patterns per customer
-- **Ratio features:** Cancellation rate by country, ADR relative to market
-  average
-
-**Feature Selection**
-
-- Recursive Feature Elimination (RFE)
-- Feature importance analysis từ tree models
-- Correlation analysis để loại bỏ multicollinearity
-
-### 3. Time Series Analysis
-
-**Dự báo nhu cầu theo thời gian**
-
-- ARIMA/SARIMA models cho seasonal demand forecasting
-- Prophet (Facebook) cho dự báo booking volume
-- LSTM networks cho multi-step ahead prediction
-- Phân tích xu hướng dài hạn và tính mùa vụ
-
-### 4. Tích hợp External Data
-
-**Mở rộng nguồn dữ liệu**
-
-- **Weather data:** Ảnh hưởng của thời tiết đến booking patterns
-- **Events calendar:** Festivals, conferences, holidays ảnh hưởng đến demand
-- **Economic indicators:** GDP, exchange rates, tourism statistics
-- **Competitor pricing:** So sánh giá với competitors trong khu vực
-
-### 5. Deep Dive vào Customer Analytics
-
-**Customer Lifetime Value (CLV)**
-
-- Tính toán CLV cho từng customer segment
-- Churn prediction cho repeated guests
-- Recommendation system cho room types và services
-
-**Advanced Segmentation**
-
-- Hierarchical Clustering để tìm sub-segments
-- DBSCAN cho anomaly detection trong customer behavior
-- RFM Analysis (Recency, Frequency, Monetary) adaptation
-
-### 6. Visualization & Dashboard
-
-**Interactive Dashboards**
-
-- Xây dựng dashboard với **Plotly Dash** hoặc **Streamlit**
-- Real-time monitoring của KPIs
-- Interactive filters cho dynamic exploration
-- Geospatial visualization cho customer origins
-
-### 7. Model Deployment
-
-**Production-Ready System**
-
-- Deploy models as REST API (Flask/FastAPI)
-- Containerization với Docker
-- CI/CD pipeline cho model updates
-- Model monitoring và A/B testing
-
-**Web Application**
-
-- User interface cho revenue managers
-- Prediction tool cho booking cancellation probability
-- Dynamic pricing recommendation engine
-
-### 8. Nghiên cứu chuyên sâu
-
-**Academic Extensions**
-
-- Causal inference analysis (không chỉ correlation)
-- Fairness và bias detection trong ML models
-- Explainable AI (SHAP values, LIME) cho model interpretability
-- Multi-objective optimization cho pricing strategy
-
-### 9. Data Quality & Engineering
-
-**Cải thiện data pipeline**
-
-- Automated data validation và quality checks
-- Handling concept drift trong production
-- Data versioning và experiment tracking (MLflow, DVC)
-- Scalable data processing với PySpark cho datasets lớn hơn
-
----
-
-**Ghi chú:** Các hướng phát triển trên được sắp xếp theo thứ tự ưu tiên và độ
-phức tạp. Có thể chọn một hoặc nhiều hướng tùy theo mục tiêu và resources có
-sẵn.
+  
