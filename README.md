@@ -287,14 +287,34 @@ LTKHDL_Final/
 - **Jupyter Notebook** đã được cài đặt
 - **Dung lượng:** ~50MB cho data và outputs
 
-### 6.2. Bước 1: Chuẩn bị dữ liệu
+### 6.2. Bước 1: Truy cập repository GitHub của đồ án
+
+1. Trong thư mục nộp bài, mở file **`repository.txt`**
+2. File này chứa **đường dẫn GitHub repository chính thức của đồ án**
+3. Truy cập đường link này bằng trình duyệt để xem source code của toàn bộ dự án
+
+```
+https://github.com/emanhthangngot/LTKHDL_Final
+```
+
+### 6.3. Bước 2: Clone repository về máy
+
+Tại thư mục muốn lưu project, mở Terminal / Command Prompt và chạy:
+
+```bash
+git clone https://github.com/emanhthangngot/LTKHDL_Final.git
+```
+
+Sau đó di chuyển vào thư mục dự án: `cd LTKHDL_Final`
+
+### 6.2. Bước 3: Chuẩn bị dữ liệu
 
 - Dataset đã được bao gồm trong thư mục `data/raw/hotel_bookings.csv`
 - Nếu chưa có, tải về từ:
   https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
 - Đặt file `hotel_bookings.csv` vào thư mục `data/raw/`
 
-### 6.3. Bước 2: Cài đặt dependencies
+### 6.3. Bước 4: Cài đặt dependencies
 
 Cài đặt các thư viện cần thiết:
 
@@ -302,7 +322,7 @@ Cài đặt các thư viện cần thiết:
 pip install -r requirements.txt
 ```
 
-### 6.4. Bước 3: Khởi động Jupyter Notebook
+### 6.4. Bước 5: Khởi động Jupyter Notebook
 
 Mở terminal/command prompt tại thư mục dự án và chạy lệnh:
 
@@ -312,14 +332,14 @@ python -m notebook
 
 Jupyter Notebook sẽ tự động mở trên trình duyệt web
 
-### 6.5. Bước 4: Truy cập notebooks
+### 6.5. Bước 6: Truy cập notebooks
 
 Trên giao diện web của Jupyter Notebook:
 
 1. Click vào thư mục `notebooks/`
 2. Chọn notebook muốn chạy (file `.ipynb`)
 
-### 6.6. Bước 5: Chạy notebooks theo thứ tự
+### 6.6. Bước 7: Chạy notebooks theo thứ tự
 
 **Thứ tự thực hiện:**
 
